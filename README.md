@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://1997agarwal.github.io/TicTacCourt"><img src="https://img.shields.io/badge/Live_Demo-Online-brightgreen.svg?logo=githubpages&logoColor=white" alt="Live Demo"></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License MIT"></a>
-  <a href="#the-zero-draw-guarantee"><img src="https://img.shields.io/badge/Draws-100%25_Eliminated-emerald.svg" alt="Zero Draws"></a>
+  <a href="#sudden-death-protocol"><img src="https://img.shields.io/badge/Draws-Only_at_8x8_Cap-emerald.svg" alt="Draws only at 8x8 cap"></a>
   <a href="#system-architecture"><img src="https://img.shields.io/badge/Architecture-Autonomous_Tool_Calling-orange.svg" alt="Tool Calling Architecture"></a>
   <a href="#typescript"><img src="https://img.shields.io/badge/TypeScript-Ready-3178C6.svg?logo=typescript&logoColor=white" alt="TypeScript"></a>
   <a href="SPECIFICATION.md"><img src="https://img.shields.io/badge/PRD_Spec-Complete_v1.0-purple.svg" alt="PRD Spec"></a>
@@ -36,7 +36,7 @@ Out of 255,168 possible game states, two competent players will **draw 100% of t
 
 | Feature | Normal Tic-Tac-Toe | TicTacCourt |
 |---|---|---|
-| **Match Outcome** | **100% Guaranteed Draw** between competent players. Frustrating and repetitive. | **Zero-Draw Guarantee.** Stalemates trigger an automated Sudden Death protocol until a winner is crowned. |
+| **Match Outcome** | **100% Guaranteed Draw** between competent players. Frustrating and repetitive. | **Sudden Death.** Stalemates expand the grid until a winner is crowned. A draw can only end a match once the board reaches the 8×8 cap. |
 | **Player Action** | Only 1 rigid choice: place an X or O on an empty square. | **Dual Action:** Place a piece OR spend an **Objection Token** to appeal directly to the AI Arbiter. |
 | **Board Dynamics** | Completely static 3×3 grid with 9 fixed cells. | **Living, Mutating Grid:** Pieces swap places, cells freeze in ice, or the board expands into a **4×4 arena**! |
 | **Win Condition** | Strict 3-in-a-row on 9 squares. | **Adaptive:** Starts at 3-in-a-row; shifts dynamically to **4-in-a-row** when the board expands to 4×4. |
@@ -47,11 +47,12 @@ Out of 255,168 possible game states, two competent players will **draw 100% of t
 
 ## 🛡️ The 4 Killer Differentiators
 
-### 1. ⚡ The Zero-Draw Guarantee (Sudden Death Protocol)
-In TicTacCourt, **draws are mathematically forbidden**:
+### 1. ⚡ Sudden Death Protocol (draws only at the 8×8 cap)
+In TicTacCourt, a stalemate **expands the board instead of ending the match**, up to the 8×8 cap:
 - If all 9 squares fill up in 3×3 without a winner, the AI Arbiter strikes the gavel and triggers the **Sudden Death Protocol**.
 - The Arbiter awards each player **+1 Bonus Objection Token** and **expands the board into a 4×4 grid** (16 squares with a 4-in-a-row win condition).
 - The match continues seamlessly until a decisive victor is crowned.
+- Once the board reaches the **8×8 cap** it cannot expand further, so a full board with no winner is a **draw**.
 
 ### 2. 🗣️ Plain-English Courtroom Appeals (No Tricky Prompting)
 Players do not need prompt engineering skills or jailbreak tricks. You communicate like you're arguing with a referee on the playground:
@@ -106,7 +107,7 @@ Players who play fast take the upper hand, while hesitant delayers run out of ti
               ├───────────────────────────────────────────────────────┤
               │ • Intent & Entity Parser (Extracts SWAP / FREEZE)     │
               │ • Autonomous AI Arbiter (Scored 0–20 on Wit & Logic)  │
-              │   ├─ Zero-Latency Offline Mock Arbiter (30+ Rulings)  │
+              │   ├─ Zero-Latency Offline Mock Arbiter (15 Rulings)   │
               │   └─ BYOK Live Gemini 1.5/2.5 Flash Client            │
               └──────────────────────────┬────────────────────────────┘
                                          │

@@ -10,9 +10,11 @@
 
 ## Phase 2: AI Arbiter & Courtroom Mechanics (Done)
 - [x] Objection filing modal with plain-English quick-assist chips.
-- [x] Offline Mock Arbiter with 30+ humorous, contextual rulings for zero-latency free play.
-- [x] BYOK Google Gemini / Groq streaming provider integration.
-- [x] Adversary AI Bot with tactical Minimax play and automated counter-rebuttals.
+- [x] Offline Mock Arbiter with 15 humorous, contextual rulings for zero-latency free play.
+- [x] BYOK Google Gemini provider integration (non-streaming; key sent via `x-goog-api-key` header).
+- [x] Adversary AI Bot with heuristic play (win, block, center, corner) and automated counter-rebuttals.
+- [ ] Minimax search bot (planned; not implemented — the current bot is heuristic).
+- [ ] BYOK Groq provider (planned; not implemented).
 
 ## Phase 3: 2026 UI & Social Sharing (Done)
 - [x] 2026 Modern Light Theme (zinc-50 canvas, white cards, amber/gold accents).
