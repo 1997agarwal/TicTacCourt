@@ -9,7 +9,7 @@ import { SettingsModal } from './components/SettingsModal';
 import { VerdictShareCard } from './components/VerdictShareCard';
 
 import { Board as BoardType, Player, GameMode, ArbiterVerdict, ArbiterPresetId, TimeMode, WinReason } from './engine/types';
-import { createEmptyBoard, checkWinner, findBestMove, getAvailableCells } from './engine/gameRules';
+import { createEmptyBoard, checkWinner, findBestMove, getAvailableCells, isFinalDraw } from './engine/gameRules';
 import { applyMutation, decrementFrozenCells } from './engine/mutations';
 import { soundManager } from './engine/sounds';
 import { evaluateWithGemini } from './ai/geminiArbiter';
@@ -201,6 +201,27 @@ export const App: React.FC = () => {
     }, 600);
   }, [winner, apiKey, arbiterPreset]);
 
+  // Full board at the 8x8 cap: no further expansion is possible, so the match is a draw.
+  const endAsDraw = (currentSize: number) => {
+    soundManager.playGavel();
+    setWinner('DRAW');
+    setWinReason(null);
+    setWinningLine(null);
+    setIsShareCardOpen(true);
+    setLastVerdict({
+      status: 'SUSTAINED',
+      score: 20,
+      rulingTitle: 'STALEMATE DECLARED: BOARD AT MAXIMUM SIZE',
+      reasoning: `The ${currentSize}×${currentSize} grid is full at the maximum expansion cap with no winning line. The match ends in a draw.`,
+      dialogue: 'The court has run out of territory. Match adjourned as a draw!',
+      mutation: { type: 'NONE' },
+    });
+    setHistoryLog(prev => [
+      ...prev,
+      `⚖️ STALEMATE: ${currentSize}×${currentSize} board is full at the maximum size. Match ends in a draw.`,
+    ]);
+  };
+
   const triggerSuddenDeath = (currentGrid: BoardType, currentSize: number): BoardType => {
     soundManager.playGavel();
     const nextSize = currentSize + 1;
@@ -233,6 +254,10 @@ export const App: React.FC = () => {
       setHistoryLog(prev => [...prev, `Bot placed O on [${r + 1},${c + 1}].`]);
 
       const outcome = checkWinner(updatedGrid, size);
+      if (outcome.winner === "DRAW" && isFinalDraw(size)) {
+        endAsDraw(size);
+        return;
+      }
       if (outcome.winner === "DRAW") {
         triggerSuddenDeath(updatedGrid, size);
         setCurrentPlayer("X");
@@ -285,6 +310,10 @@ export const App: React.FC = () => {
     setHistoryLog(prev => [...prev, logEntry]);
 
     const outcome = checkWinner(updatedGrid, boardSize);
+    if (outcome.winner === "DRAW" && isFinalDraw(boardSize)) {
+      endAsDraw(boardSize);
+      return;
+    }
     if (outcome.winner === "DRAW") {
       const nextGrid = triggerSuddenDeath(updatedGrid, boardSize);
       const nextSize = boardSize + 1;
@@ -382,7 +411,9 @@ export const App: React.FC = () => {
 
         // Recheck winner in case mutation caused a win or draw
         const outcome = checkWinner(mutResult.newGrid, mutResult.newSize);
-        if (outcome.winner === 'DRAW') {
+        if (outcome.winner === 'DRAW' && isFinalDraw(mutResult.newSize)) {
+          endAsDraw(mutResult.newSize);
+        } else if (outcome.winner === 'DRAW') {
           triggerSuddenDeath(mutResult.newGrid, mutResult.newSize);
         } else if (outcome.winner) {
           setWinner(outcome.winner);

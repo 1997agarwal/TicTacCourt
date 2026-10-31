@@ -1,4 +1,12 @@
-import { Board, CellState, Player } from './types';
+import type { Board, CellState, Player } from './types';
+
+// Largest board the Arbiter can expand to (see mutations.ts EXPAND cap).
+export const MAX_BOARD_SIZE = 8;
+
+// A full board at the cap cannot expand further, so a draw there ends the match.
+export function isFinalDraw(size: number): boolean {
+  return size >= MAX_BOARD_SIZE;
+}
 
 export function createEmptyBoard(size: number): Board {
   const board: Board = [];
