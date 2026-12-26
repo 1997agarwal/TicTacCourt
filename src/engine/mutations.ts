@@ -1,4 +1,4 @@
-import { Board, CellState, MutationAction } from './types';
+import type { Board, CellState, MutationAction } from './types';
 
 export function decrementFrozenCells(grid: Board): Board {
   return grid.map(row =>
