@@ -31,7 +31,7 @@ export const VerdictShareCard: React.FC<VerdictShareCardProps> = ({
   const shareText = `⚖️ I just played TicTacCourt (AI-Native Tic-Tac-Toe)!
 Match Result: ${winner === 'DRAW' ? 'Stalemate Draw!' : isTimeoutWin ? `Player ${winner} won by Time Resistance (Opponent Timed Out)!` : `Player ${winner} Victorious!`}
 Supreme Arbiter Ruling: "${lastVerdict?.dialogue || 'Court has concluded!'}"
-Playable live demo: https://harshit.buzz/TicTacCourt`;
+Playable live demo: https://tictaccourt.harshit.buzz`;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(shareText);
@@ -48,7 +48,7 @@ Playable live demo: https://harshit.buzz/TicTacCourt`;
 > **Final Ruling:** ${outcomeText}  
 > **Territory Dimensions:** ${boardSize}×${boardSize} Grid (Cascading Sudden Death)  
 > **Supreme Arbiter Gavel:** "${lastVerdict?.dialogue || 'Court has reached final adjournment.'}"  
-> **Live Arena Reference:** https://harshit.buzz/TicTacCourt  
+> **Live Arena Reference:** https://tictaccourt.harshit.buzz  
 
 ---
 
@@ -57,7 +57,7 @@ ${historyLog.map((entry, idx) => `[Entry #${String(idx + 1).padStart(2, '0')}] $
 
 ---
 *Certified authentic and sealed by the Supreme AI Arbiter of TicTacCourt.*
-*Play and persuade the referee at: https://harshit.buzz/TicTacCourt*
+*Play and persuade the referee at: https://tictaccourt.harshit.buzz*
 `;
 
     const blob = new Blob([transcriptContent], { type: 'text/markdown;charset=utf-8;' });
